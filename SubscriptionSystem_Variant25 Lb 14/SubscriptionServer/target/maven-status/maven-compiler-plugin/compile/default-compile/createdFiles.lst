@@ -1,0 +1,6 @@
+ua\edu\lab\model\Record.class
+ua\edu\lab\service\RecordService.class
+ua\edu\lab\dao\RecordDAO.class
+ua\edu\lab\servlet\RecordServlet.class
+ua\edu\lab\service\SubscriptionStatistics.class
+ua\edu\lab\dao\DBConnection.class

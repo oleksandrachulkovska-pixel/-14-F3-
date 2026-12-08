@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ua.edu.lab.client.MainController">
+    <top>
+        <VBox spacing="8">
+            <padding><Insets top="15" right="15" bottom="10" left="15"/></padding>
+            <Label text="Система обліку підписок — варіант 25"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <TextField fx:id="usernameField" promptText="Ім'я користувача"/>
+                <TextField fx:id="typeField" promptText="Тип підписки"/>
+                <DatePicker fx:id="datePicker" promptText="Дата завершення"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Зберегти / оновити" onAction="#saveRecord"/>
+                <Button text="Видалити вибраний" onAction="#deleteRecord"/>
+                <Button text="Оновити список" onAction="#loadRecords"/>
+                <Button text="Статистика" onAction="#showStatistics"/>
+                <Button text="Аналіз Gemini" onAction="#askGemini"/>
+            </HBox>
+            <ProgressBar fx:id="progressBar" prefWidth="500" maxWidth="Infinity"/>
+            <Label fx:id="statusLabel" text="Готово"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="table" onMouseClicked="#selectRecord">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="usernameColumn" text="Користувач" prefWidth="200"/>
+                <TableColumn fx:id="typeColumn" text="Тип підписки" prefWidth="200"/>
+                <TableColumn fx:id="dateColumn" text="Дата завершення" prefWidth="180"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox spacing="5">
+            <padding><Insets top="10" right="15" bottom="15" left="15"/></padding>
+            <Label text="Результат статистики / Gemini:"/>
+            <TextArea fx:id="outputArea" prefRowCount="5" wrapText="true"/>
+        </VBox>
+    </bottom>
+</BorderPane>
